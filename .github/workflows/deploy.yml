@@ -89,7 +89,10 @@ jobs:
 
   build:
     needs: guard_clause # Dependency
-    runs-on: ubuntu-latest # Image to run the worker on.
+    # Pinned to ubuntu-24.04: on ubuntu-26.04 (now ubuntu-latest), Docker 29.4.2's default
+    # seccomp profile blocks socketcall(2), so i386 containers have no network and apt-get fails.
+    # See https://github.com/actions/runner-images/issues/14790. Revisit once that is fixed.
+    runs-on: ubuntu-24.04 # Image to run the worker on.
 
     env:
       TAG: "ext2-webvm-base-image" # Tag of docker image.
